@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/*
+ * Ember Studio Design System Tokens
+ * Supports both intentional light and dark color schemes via color-scheme + light-dark().
+ */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Light palette (Ember Studio) */
+  --es-primary-light: #c2410c;
+  --es-primary-hover-light: #9a3412;
+  --es-primary-soft-light: #fff1e6;
+  --es-primary-ring-light: rgba(194, 65, 12, 0.14);
+  --es-primary-glow-light: rgba(194, 65, 12, 0.25);
+  --es-accent-light: #f59e0b;
+  --es-accent-soft-light: #fef3c7;
+  --es-accent-text-light: #92400e;
+  --es-neutral-light: #78716c;
+  --es-bg-light: #fafaf9;
+  --es-surface-light: #f5f5f4;
+  --es-surface-raised-light: #e7e5e4;
+  --es-text-primary-light: #1c1917;
+  --es-text-secondary-light: #57534e;
+  --es-border-light: #d6d3d1;
+  --es-success-light: #16a34a;
+  --es-success-soft-light: #dcfce7;
+  --es-success-text-light: #166534;
+  --es-warning-light: #d97706;
+  --es-warning-soft-light: #fef3c7;
+  --es-warning-text-light: #92400e;
+  --es-error-light: #dc2626;
+  --es-error-soft-light: #fee2e2;
+  --es-error-text-light: #991b1b;
+  --es-on-primary-light: #fafaf9;
+  --es-shadow-card-light: rgba(28, 25, 23, 0.06);
+  --es-shadow-modal-light: rgba(28, 25, 23, 0.14);
+  --es-track-light: #e7e5e4;
+
+  /* Dark palette (Warm Charcoal & Terracotta) */
+  --es-primary-dark: #ea580c;
+  --es-primary-hover-dark: #c2410c;
+  --es-primary-soft-dark: #3b1d12;
+  --es-primary-ring-dark: rgba(234, 88, 12, 0.25);
+  --es-primary-glow-dark: rgba(234, 88, 12, 0.35);
+  --es-accent-dark: #fbbf24;
+  --es-accent-soft-dark: #3b2d12;
+  --es-accent-text-dark: #fde68a;
+  --es-neutral-dark: #a8a29e;
+  --es-bg-dark: #1c1917;
+  --es-surface-dark: #25211e;
+  --es-surface-raised-dark: #322c28;
+  --es-text-primary-dark: #fafaf9;
+  --es-text-secondary-dark: #c4beb8;
+  --es-border-dark: #44403c;
+  --es-success-dark: #22c55e;
+  --es-success-soft-dark: #143322;
+  --es-success-text-dark: #86efac;
+  --es-warning-dark: #f59e0b;
+  --es-warning-soft-dark: #3b2a10;
+  --es-warning-text-dark: #fcd34d;
+  --es-error-dark: #ef4444;
+  --es-error-soft-dark: #3b1616;
+  --es-error-text-dark: #fca5a5;
+  --es-on-primary-dark: #fafaf9;
+  --es-shadow-card-dark: rgba(12, 10, 9, 0.35);
+  --es-shadow-modal-dark: rgba(12, 10, 9, 0.55);
+  --es-track-dark: #3b3531;
+
+  /* Active semantic tokens with fallback for older browsers */
+  --color-primary: var(--es-primary-light);
+  --color-primary-hover: var(--es-primary-hover-light);
+  --color-primary-soft: var(--es-primary-soft-light);
+  --color-primary-ring: var(--es-primary-ring-light);
+  --color-primary-glow: var(--es-primary-glow-light);
+  --color-accent: var(--es-accent-light);
+  --color-accent-soft: var(--es-accent-soft-light);
+  --color-accent-text: var(--es-accent-text-light);
+  --color-neutral: var(--es-neutral-light);
+  --color-bg: var(--es-bg-light);
+  --color-surface: var(--es-surface-light);
+  --color-surface-raised: var(--es-surface-raised-light);
+  --color-text-primary: var(--es-text-primary-light);
+  --color-text-secondary: var(--es-text-secondary-light);
+  --color-border: var(--es-border-light);
+  --color-success: var(--es-success-light);
+  --color-success-soft: var(--es-success-soft-light);
+  --color-success-text: var(--es-success-text-light);
+  --color-warning: var(--es-warning-light);
+  --color-warning-soft: var(--es-warning-soft-light);
+  --color-warning-text: var(--es-warning-text-light);
+  --color-error: var(--es-error-light);
+  --color-error-soft: var(--es-error-soft-light);
+  --color-error-text: var(--es-error-text-light);
+  --color-on-primary: var(--es-on-primary-light);
+  --color-shadow-card: var(--es-shadow-card-light);
+  --color-shadow-modal: var(--es-shadow-modal-light);
+  --color-track: var(--es-track-light);
+
+  @media (prefers-color-scheme: dark) {
+    --color-primary: var(--es-primary-dark);
+    --color-primary-hover: var(--es-primary-hover-dark);
+    --color-primary-soft: var(--es-primary-soft-dark);
+    --color-primary-ring: var(--es-primary-ring-dark);
+    --color-primary-glow: var(--es-primary-glow-dark);
+    --color-accent: var(--es-accent-dark);
+    --color-accent-soft: var(--es-accent-soft-dark);
+    --color-accent-text: var(--es-accent-text-dark);
+    --color-neutral: var(--es-neutral-dark);
+    --color-bg: var(--es-bg-dark);
+    --color-surface: var(--es-surface-dark);
+    --color-surface-raised: var(--es-surface-raised-dark);
+    --color-text-primary: var(--es-text-primary-dark);
+    --color-text-secondary: var(--es-text-secondary-dark);
+    --color-border: var(--es-border-dark);
+    --color-success: var(--es-success-dark);
+    --color-success-soft: var(--es-success-soft-dark);
+    --color-success-text: var(--es-success-text-dark);
+    --color-warning: var(--es-warning-dark);
+    --color-warning-soft: var(--es-warning-soft-dark);
+    --color-warning-text: var(--es-warning-text-dark);
+    --color-error: var(--es-error-dark);
+    --color-error-soft: var(--es-error-soft-dark);
+    --color-error-text: var(--es-error-text-dark);
+    --color-on-primary: var(--es-on-primary-dark);
+    --color-shadow-card: var(--es-shadow-card-dark);
+    --color-shadow-modal: var(--es-shadow-modal-dark);
+    --color-track: var(--es-track-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --color-primary: light-dark(var(--es-primary-light), var(--es-primary-dark));
+    --color-primary-hover: light-dark(var(--es-primary-hover-light), var(--es-primary-hover-dark));
+    --color-primary-soft: light-dark(var(--es-primary-soft-light), var(--es-primary-soft-dark));
+    --color-primary-ring: light-dark(var(--es-primary-ring-light), var(--es-primary-ring-dark));
+    --color-primary-glow: light-dark(var(--es-primary-glow-light), var(--es-primary-glow-dark));
+    --color-accent: light-dark(var(--es-accent-light), var(--es-accent-dark));
+    --color-accent-soft: light-dark(var(--es-accent-soft-light), var(--es-accent-soft-dark));
+    --color-accent-text: light-dark(var(--es-accent-text-light), var(--es-accent-text-dark));
+    --color-neutral: light-dark(var(--es-neutral-light), var(--es-neutral-dark));
+    --color-bg: light-dark(var(--es-bg-light), var(--es-bg-dark));
+    --color-surface: light-dark(var(--es-surface-light), var(--es-surface-dark));
+    --color-surface-raised: light-dark(var(--es-surface-raised-light), var(--es-surface-raised-dark));
+    --color-text-primary: light-dark(var(--es-text-primary-light), var(--es-text-primary-dark));
+    --color-text-secondary: light-dark(var(--es-text-secondary-light), var(--es-text-secondary-dark));
+    --color-border: light-dark(var(--es-border-light), var(--es-border-dark));
+    --color-success: light-dark(var(--es-success-light), var(--es-success-dark));
+    --color-success-soft: light-dark(var(--es-success-soft-light), var(--es-success-soft-dark));
+    --color-success-text: light-dark(var(--es-success-text-light), var(--es-success-text-dark));
+    --color-warning: light-dark(var(--es-warning-light), var(--es-warning-dark));
+    --color-warning-soft: light-dark(var(--es-warning-soft-light), var(--es-warning-soft-dark));
+    --color-warning-text: light-dark(var(--es-warning-text-light), var(--es-warning-text-dark));
+    --color-error: light-dark(var(--es-error-light), var(--es-error-dark));
+    --color-error-soft: light-dark(var(--es-error-soft-light), var(--es-error-soft-dark));
+    --color-error-text: light-dark(var(--es-error-text-light), var(--es-error-text-dark));
+    --color-on-primary: light-dark(var(--es-on-primary-light), var(--es-on-primary-dark));
+    --color-shadow-card: light-dark(var(--es-shadow-card-light), var(--es-shadow-card-dark));
+    --color-shadow-modal: light-dark(var(--es-shadow-modal-light), var(--es-shadow-modal-dark));
+    --color-track: light-dark(var(--es-track-light), var(--es-track-dark));
+  }
+
+  /* Fonts */
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+
+  /* Native form controls and scrollbars */
+  accent-color: var(--color-primary);
+  scrollbar-color: var(--color-neutral) var(--color-surface);
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-text: var(--color-accent-text);
+  --color-neutral: var(--color-neutral);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-border: var(--color-border);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-success-text: var(--color-success-text);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-warning-text: var(--color-warning-text);
+  --color-error: var(--color-error);
+  --color-error-soft: var(--color-error-soft);
+  --color-error-text: var(--color-error-text);
+  --color-on-primary: var(--color-on-primary);
+  --color-track: var(--color-track);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: normal;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-soft);
+    color: var(--color-text-primary);
+  }
+}
+
+/* Ember Studio Elevation & Interaction Classes */
+.es-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.es-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--color-shadow-card);
+}
+
+.es-card-selected {
+  border-left: 2px solid var(--color-primary);
+}
+
+.es-btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.es-btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+}
+
+.es-input {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.es-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+}
+
+.es-input-error {
+  border-color: var(--color-error);
+}
+
+.es-input-error:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px var(--color-error-soft);
+}
+
+/* Native modal dialog best practices (prevent background scroll chaining) */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 24px 48px var(--color-shadow-modal);
+  padding: 0;
+  max-width: min(560px, calc(100vw - 24px));
+  width: 100%;
+  max-height: calc(100dvh - 32px);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(28, 25, 23, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Safe mobile bottom nav spacing */
+@media (max-width: 1023px) {
+  .has-bottom-nav {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Plan card left stripe colors (warm, restrained tones matching Ember Studio) */
+.plan-stripe-career { border-left: 4px solid #b45309; }
+.plan-stripe-learning { border-left: 4px solid #0f766e; }
+.plan-stripe-financial { border-left: 4px solid #15803d; }
+.plan-stripe-health { border-left: 4px solid #be123c; }
+.plan-stripe-personal { border-left: 4px solid #9a3412; }
+.plan-stripe-other { border-left: 4px solid #78716c; }
+
+/* Progress bar animation */
+.es-progress-fill {
+  transition: width 300ms ease;
+}
