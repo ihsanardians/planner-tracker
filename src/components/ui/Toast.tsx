@@ -8,6 +8,7 @@ interface ToastItem {
   id: string
   message: string
   tone: ToastTone
+  closing: boolean
 }
 
 interface ToastContextValue {
@@ -20,14 +21,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([])
 
   const dismiss = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id))
+    setToasts((prev) => prev.map((t) => (t.id === id ? { ...t, closing: true } : t)))
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id))
+    }, 350)
   }, [])
 
   const showToast = useCallback(
     (message: string, tone: ToastTone = 'info') => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
-      setToasts((prev) => [...prev.slice(-3), { id, message, tone }])
-      window.setTimeout(() => dismiss(id), 4200)
+      setToasts((prev) => [...prev.slice(-3), { id, message, tone, closing: false }])
+      window.setTimeout(() => dismiss(id), 4000)
     },
     [dismiss]
   )
@@ -38,17 +42,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="false"
-        className="pointer-events-none fixed right-4 bottom-20 z-50 flex w-[min(360px,calc(100vw-32px))] flex-col gap-2 lg:bottom-4"
+        className="pointer-events-none fixed right-4 bottom-24 z-50 flex w-[min(360px,calc(100vw-32px))] flex-col gap-2 lg:bottom-5"
       >
         {toasts.map((toast) => (
           <div
             key={toast.id}
             role={toast.tone === 'error' ? 'alert' : 'status'}
             className={cn(
-              'pointer-events-auto flex items-start gap-2.5 rounded-[12px] border px-4 py-3 text-sm shadow-lg',
-              toast.tone === 'success' && 'border-success bg-success-soft text-success-text',
-              toast.tone === 'error' && 'border-error bg-error-soft text-error-text',
-              toast.tone === 'info' && 'border-border bg-surface text-text-primary'
+              'pointer-events-auto flex items-start gap-2.5 rounded-[14px] border px-4 py-3 text-sm shadow-lg backdrop-blur-md',
+              toast.closing ? 'es-toast-exit' : 'es-toast-enter',
+              toast.tone === 'success' && 'border-success/50 bg-success-soft/95 text-success-text',
+              toast.tone === 'error' && 'border-error/50 bg-error-soft/95 text-error-text',
+              toast.tone === 'info' && 'border-border bg-card-elevated/95 text-text-primary'
             )}
           >
             {toast.tone === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />}
@@ -59,7 +64,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Tutup notifikasi"
-              className="rounded p-0.5 opacity-70 hover:opacity-100 cursor-pointer"
+              className="es-press rounded-full p-0.5 opacity-70 hover:opacity-100 cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>

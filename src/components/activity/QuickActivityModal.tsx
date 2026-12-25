@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Flame, Info } from 'lucide-react'
+import { ChevronDown, Flame, Info } from 'lucide-react'
 import { useMemo, useState, type FormEvent } from 'react'
 import { useAppData, useAuth } from '@/app/providers'
 import { Badge } from '@/components/ui/Badge'
@@ -301,41 +301,47 @@ function QuickActivityForm({
       <button
         type="button"
         onClick={() => setShowOptional((v) => !v)}
-        className="flex items-center justify-between rounded-[8px] border border-border bg-bg px-3 py-2 text-sm font-semibold text-text-secondary hover:text-text-primary cursor-pointer"
+        aria-expanded={showOptional}
+        className="es-press flex items-center justify-between rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-sm font-semibold text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer"
       >
         <span>Detail opsional (durasi & catatan)</span>
-        {showOptional ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        <ChevronDown
+          className={`h-4 w-4 transition-transform duration-350 ${showOptional ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
       </button>
 
-      {showOptional && (
-        <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
-          <FieldWrapper
-            label="Durasi (menit)"
-            htmlFor="qa-duration"
-            error={fieldErrors.duration_minutes}
-          >
-            <Input
-              id="qa-duration"
-              type="number"
-              min={0}
-              max={1440}
-              inputMode="numeric"
-              placeholder="30"
-              value={durationMinutes}
-              onChange={(e) => setDurationMinutes(e.target.value)}
-              hasError={Boolean(fieldErrors.duration_minutes)}
-            />
-          </FieldWrapper>
-          <FieldWrapper label="Catatan" htmlFor="qa-note" error={fieldErrors.note}>
-            <Input
-              id="qa-note"
-              placeholder="Insight atau hal yang perlu diingat"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-          </FieldWrapper>
+      <div className="es-accordion" data-open={showOptional ? 'true' : 'false'}>
+        <div>
+          <div className="grid gap-4 pt-1 sm:grid-cols-[180px_1fr]">
+            <FieldWrapper
+              label="Durasi (menit)"
+              htmlFor="qa-duration"
+              error={fieldErrors.duration_minutes}
+            >
+              <Input
+                id="qa-duration"
+                type="number"
+                min={0}
+                max={1440}
+                inputMode="numeric"
+                placeholder="30"
+                value={durationMinutes}
+                onChange={(e) => setDurationMinutes(e.target.value)}
+                hasError={Boolean(fieldErrors.duration_minutes)}
+              />
+            </FieldWrapper>
+            <FieldWrapper label="Catatan" htmlFor="qa-note" error={fieldErrors.note}>
+              <Input
+                id="qa-note"
+                placeholder="Insight atau hal yang perlu diingat"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+            </FieldWrapper>
+          </div>
         </div>
-      )}
+      </div>
 
       <div className="mt-2 flex items-center justify-end gap-2 border-t border-border pt-4">
         <Button variant="secondary" onClick={onClose} disabled={submitting}>

@@ -1,15 +1,16 @@
-export type ColorSchemePreference = 'system' | 'light' | 'dark'
+export type ColorSchemePreference = 'light' | 'dark' | 'system'
 
 const STORAGE_KEY = 'planner-tracker-color-scheme'
 
 export function getStoredColorScheme(): ColorSchemePreference {
   try {
     const val = localStorage.getItem(STORAGE_KEY)
-    if (val === 'light' || val === 'dark') return val
+    if (val === 'light' || val === 'dark' || val === 'system') return val
   } catch {
     // Ignore storage access errors in private/sandboxed contexts
   }
-  return 'system'
+  // Default to Ember Studio's signature warm light palette
+  return 'light'
 }
 
 export function applyColorScheme(preference: ColorSchemePreference): void {
@@ -18,11 +19,7 @@ export function applyColorScheme(preference: ColorSchemePreference): void {
     meta.setAttribute('content', preference === 'system' ? 'light dark' : preference)
   }
   try {
-    if (preference === 'system') {
-      localStorage.removeItem(STORAGE_KEY)
-    } else {
-      localStorage.setItem(STORAGE_KEY, preference)
-    }
+    localStorage.setItem(STORAGE_KEY, preference)
   } catch {
     // Ignore storage access errors
   }
@@ -36,8 +33,10 @@ export function getSystemPrefersDark(): boolean {
 export function initThemeSyncListener(onChange: (pref: ColorSchemePreference) => void): () => void {
   const handler = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY) {
-      const next =
-        event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'system'
+      const next: ColorSchemePreference =
+        event.newValue === 'light' || event.newValue === 'dark' || event.newValue === 'system'
+          ? event.newValue
+          : 'light'
       applyColorScheme(next)
       onChange(next)
     }

@@ -1,65 +1,74 @@
 @import "tailwindcss";
 
 /*
- * Ember Studio Design System Tokens
- * Supports both intentional light and dark color schemes via color-scheme + light-dark().
+ * Ember Studio Design System Tokens (Tactile Atelier Edition)
+ * Warm ivory canvas, soft blush-linen cards, crisp white chart surfaces,
+ * terracotta focal accents, and Playfair Display editorial typography.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    color-scheme: light dark;
   }
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
   }
 
-  /* Light palette (Ember Studio) */
-  --es-primary-light: #c2410c;
+  /* Light palette — Warm Ivory & Blush-Linen Atelier */
+  --es-primary-light: #b84214;
   --es-primary-hover-light: #9a3412;
-  --es-primary-soft-light: #fff1e6;
-  --es-primary-ring-light: rgba(194, 65, 12, 0.14);
-  --es-primary-glow-light: rgba(194, 65, 12, 0.25);
+  --es-primary-soft-light: #f4e2d7;
+  --es-primary-ring-light: rgba(184, 66, 20, 0.14);
+  --es-primary-glow-light: rgba(184, 66, 20, 0.28);
   --es-accent-light: #f59e0b;
-  --es-accent-soft-light: #fef3c7;
+  --es-accent-soft-light: #fef3d6;
   --es-accent-text-light: #92400e;
-  --es-neutral-light: #78716c;
-  --es-bg-light: #fafaf9;
-  --es-surface-light: #f5f5f4;
-  --es-surface-raised-light: #e7e5e4;
-  --es-text-primary-light: #1c1917;
-  --es-text-secondary-light: #57534e;
-  --es-border-light: #d6d3d1;
+  --es-neutral-light: #8d7f76;
+  --es-bg-light: #fdf9f6;
+  --es-sidebar-light: #f9f2ed;
+  --es-surface-light: #f7efe9;
+  --es-card-elevated-light: #fffcfa;
+  --es-surface-raised-light: #efe4dc;
+  --es-text-primary-light: #231914;
+  --es-text-secondary-light: #766860;
+  --es-border-light: #eae0d8;
   --es-success-light: #16a34a;
-  --es-success-soft-light: #dcfce7;
+  --es-success-soft-light: #e2f5e7;
   --es-success-text-light: #166534;
   --es-warning-light: #d97706;
-  --es-warning-soft-light: #fef3c7;
-  --es-warning-text-light: #92400e;
+  --es-warning-soft-light: #fdefcf;
+  --es-warning-text-light: #9a4a06;
   --es-error-light: #dc2626;
-  --es-error-soft-light: #fee2e2;
+  --es-error-soft-light: #fce5e3;
   --es-error-text-light: #991b1b;
-  --es-on-primary-light: #fafaf9;
-  --es-shadow-card-light: rgba(28, 25, 23, 0.06);
-  --es-shadow-modal-light: rgba(28, 25, 23, 0.14);
-  --es-track-light: #e7e5e4;
+  --es-on-primary-light: #fffaf6;
+  --es-shadow-card-light: rgba(35, 25, 20, 0.05);
+  --es-shadow-soft-light: rgba(94, 52, 34, 0.06);
+  --es-shadow-modal-light: rgba(35, 25, 20, 0.14);
+  --es-track-light: #ebe1d9;
 
-  /* Dark palette (Warm Charcoal & Terracotta) */
+  /* Dark palette — Warm Espresso & Terracotta */
   --es-primary-dark: #ea580c;
   --es-primary-hover-dark: #c2410c;
-  --es-primary-soft-dark: #3b1d12;
+  --es-primary-soft-dark: #3b1e13;
   --es-primary-ring-dark: rgba(234, 88, 12, 0.25);
   --es-primary-glow-dark: rgba(234, 88, 12, 0.35);
   --es-accent-dark: #fbbf24;
   --es-accent-soft-dark: #3b2d12;
   --es-accent-text-dark: #fde68a;
-  --es-neutral-dark: #a8a29e;
-  --es-bg-dark: #1c1917;
-  --es-surface-dark: #25211e;
-  --es-surface-raised-dark: #322c28;
-  --es-text-primary-dark: #fafaf9;
-  --es-text-secondary-dark: #c4beb8;
-  --es-border-dark: #44403c;
+  --es-neutral-dark: #a89d95;
+  --es-bg-dark: #1c1815;
+  --es-sidebar-dark: #221d19;
+  --es-surface-dark: #27221d;
+  --es-card-elevated-dark: #2d2722;
+  --es-surface-raised-dark: #352e28;
+  --es-text-primary-dark: #faf6f2;
+  --es-text-secondary-dark: #c2b6ad;
+  --es-border-dark: #3f3832;
   --es-success-dark: #22c55e;
   --es-success-soft-dark: #143322;
   --es-success-text-dark: #86efac;
@@ -69,109 +78,61 @@
   --es-error-dark: #ef4444;
   --es-error-soft-dark: #3b1616;
   --es-error-text-dark: #fca5a5;
-  --es-on-primary-dark: #fafaf9;
+  --es-on-primary-dark: #fffaf6;
   --es-shadow-card-dark: rgba(12, 10, 9, 0.35);
+  --es-shadow-soft-dark: rgba(12, 10, 9, 0.28);
   --es-shadow-modal-dark: rgba(12, 10, 9, 0.55);
-  --es-track-dark: #3b3531;
+  --es-track-dark: #3b332d;
 
-  /* Active semantic tokens with fallback for older browsers */
-  --color-primary: var(--es-primary-light);
-  --color-primary-hover: var(--es-primary-hover-light);
-  --color-primary-soft: var(--es-primary-soft-light);
-  --color-primary-ring: var(--es-primary-ring-light);
-  --color-primary-glow: var(--es-primary-glow-light);
-  --color-accent: var(--es-accent-light);
-  --color-accent-soft: var(--es-accent-soft-light);
-  --color-accent-text: var(--es-accent-text-light);
-  --color-neutral: var(--es-neutral-light);
-  --color-bg: var(--es-bg-light);
-  --color-surface: var(--es-surface-light);
-  --color-surface-raised: var(--es-surface-raised-light);
-  --color-text-primary: var(--es-text-primary-light);
-  --color-text-secondary: var(--es-text-secondary-light);
-  --color-border: var(--es-border-light);
-  --color-success: var(--es-success-light);
-  --color-success-soft: var(--es-success-soft-light);
-  --color-success-text: var(--es-success-text-light);
-  --color-warning: var(--es-warning-light);
-  --color-warning-soft: var(--es-warning-soft-light);
-  --color-warning-text: var(--es-warning-text-light);
-  --color-error: var(--es-error-light);
-  --color-error-soft: var(--es-error-soft-light);
-  --color-error-text: var(--es-error-text-light);
-  --color-on-primary: var(--es-on-primary-light);
-  --color-shadow-card: var(--es-shadow-card-light);
-  --color-shadow-modal: var(--es-shadow-modal-light);
-  --color-track: var(--es-track-light);
+  /* Active tokens */
+  --color-primary: light-dark(var(--es-primary-light), var(--es-primary-dark));
+  --color-primary-hover: light-dark(var(--es-primary-hover-light), var(--es-primary-hover-dark));
+  --color-primary-soft: light-dark(var(--es-primary-soft-light), var(--es-primary-soft-dark));
+  --color-primary-ring: light-dark(var(--es-primary-ring-light), var(--es-primary-ring-dark));
+  --color-primary-glow: light-dark(var(--es-primary-glow-light), var(--es-primary-glow-dark));
+  --color-accent: light-dark(var(--es-accent-light), var(--es-accent-dark));
+  --color-accent-soft: light-dark(var(--es-accent-soft-light), var(--es-accent-soft-dark));
+  --color-accent-text: light-dark(var(--es-accent-text-light), var(--es-accent-text-dark));
+  --color-neutral: light-dark(var(--es-neutral-light), var(--es-neutral-dark));
+  --color-bg: light-dark(var(--es-bg-light), var(--es-bg-dark));
+  --color-sidebar: light-dark(var(--es-sidebar-light), var(--es-sidebar-dark));
+  --color-surface: light-dark(var(--es-surface-light), var(--es-surface-dark));
+  --color-card-elevated: light-dark(var(--es-card-elevated-light), var(--es-card-elevated-dark));
+  --color-surface-raised: light-dark(var(--es-surface-raised-light), var(--es-surface-raised-dark));
+  --color-text-primary: light-dark(var(--es-text-primary-light), var(--es-text-primary-dark));
+  --color-text-secondary: light-dark(var(--es-text-secondary-light), var(--es-text-secondary-dark));
+  --color-border: light-dark(var(--es-border-light), var(--es-border-dark));
+  --color-success: light-dark(var(--es-success-light), var(--es-success-dark));
+  --color-success-soft: light-dark(var(--es-success-soft-light), var(--es-success-soft-dark));
+  --color-success-text: light-dark(var(--es-success-text-light), var(--es-success-text-dark));
+  --color-warning: light-dark(var(--es-warning-light), var(--es-warning-dark));
+  --color-warning-soft: light-dark(var(--es-warning-soft-light), var(--es-warning-soft-dark));
+  --color-warning-text: light-dark(var(--es-warning-text-light), var(--es-warning-text-dark));
+  --color-error: light-dark(var(--es-error-light), var(--es-error-dark));
+  --color-error-soft: light-dark(var(--es-error-soft-light), var(--es-error-soft-dark));
+  --color-error-text: light-dark(var(--es-error-text-light), var(--es-error-text-dark));
+  --color-on-primary: light-dark(var(--es-on-primary-light), var(--es-on-primary-dark));
+  --color-shadow-card: light-dark(var(--es-shadow-card-light), var(--es-shadow-card-dark));
+  --color-shadow-soft: light-dark(var(--es-shadow-soft-light), var(--es-shadow-soft-dark));
+  --color-shadow-modal: light-dark(var(--es-shadow-modal-light), var(--es-shadow-modal-dark));
+  --color-track: light-dark(var(--es-track-light), var(--es-track-dark));
 
-  @media (prefers-color-scheme: dark) {
-    --color-primary: var(--es-primary-dark);
-    --color-primary-hover: var(--es-primary-hover-dark);
-    --color-primary-soft: var(--es-primary-soft-dark);
-    --color-primary-ring: var(--es-primary-ring-dark);
-    --color-primary-glow: var(--es-primary-glow-dark);
-    --color-accent: var(--es-accent-dark);
-    --color-accent-soft: var(--es-accent-soft-dark);
-    --color-accent-text: var(--es-accent-text-dark);
-    --color-neutral: var(--es-neutral-dark);
-    --color-bg: var(--es-bg-dark);
-    --color-surface: var(--es-surface-dark);
-    --color-surface-raised: var(--es-surface-raised-dark);
-    --color-text-primary: var(--es-text-primary-dark);
-    --color-text-secondary: var(--es-text-secondary-dark);
-    --color-border: var(--es-border-dark);
-    --color-success: var(--es-success-dark);
-    --color-success-soft: var(--es-success-soft-dark);
-    --color-success-text: var(--es-success-text-dark);
-    --color-warning: var(--es-warning-dark);
-    --color-warning-soft: var(--es-warning-soft-dark);
-    --color-warning-text: var(--es-warning-text-dark);
-    --color-error: var(--es-error-dark);
-    --color-error-soft: var(--es-error-soft-dark);
-    --color-error-text: var(--es-error-text-dark);
-    --color-on-primary: var(--es-on-primary-dark);
-    --color-shadow-card: var(--es-shadow-card-dark);
-    --color-shadow-modal: var(--es-shadow-modal-dark);
-    --color-track: var(--es-track-dark);
-  }
-
-  @supports (color: light-dark(white, black)) {
-    --color-primary: light-dark(var(--es-primary-light), var(--es-primary-dark));
-    --color-primary-hover: light-dark(var(--es-primary-hover-light), var(--es-primary-hover-dark));
-    --color-primary-soft: light-dark(var(--es-primary-soft-light), var(--es-primary-soft-dark));
-    --color-primary-ring: light-dark(var(--es-primary-ring-light), var(--es-primary-ring-dark));
-    --color-primary-glow: light-dark(var(--es-primary-glow-light), var(--es-primary-glow-dark));
-    --color-accent: light-dark(var(--es-accent-light), var(--es-accent-dark));
-    --color-accent-soft: light-dark(var(--es-accent-soft-light), var(--es-accent-soft-dark));
-    --color-accent-text: light-dark(var(--es-accent-text-light), var(--es-accent-text-dark));
-    --color-neutral: light-dark(var(--es-neutral-light), var(--es-neutral-dark));
-    --color-bg: light-dark(var(--es-bg-light), var(--es-bg-dark));
-    --color-surface: light-dark(var(--es-surface-light), var(--es-surface-dark));
-    --color-surface-raised: light-dark(var(--es-surface-raised-light), var(--es-surface-raised-dark));
-    --color-text-primary: light-dark(var(--es-text-primary-light), var(--es-text-primary-dark));
-    --color-text-secondary: light-dark(var(--es-text-secondary-light), var(--es-text-secondary-dark));
-    --color-border: light-dark(var(--es-border-light), var(--es-border-dark));
-    --color-success: light-dark(var(--es-success-light), var(--es-success-dark));
-    --color-success-soft: light-dark(var(--es-success-soft-light), var(--es-success-soft-dark));
-    --color-success-text: light-dark(var(--es-success-text-light), var(--es-success-text-dark));
-    --color-warning: light-dark(var(--es-warning-light), var(--es-warning-dark));
-    --color-warning-soft: light-dark(var(--es-warning-soft-light), var(--es-warning-soft-dark));
-    --color-warning-text: light-dark(var(--es-warning-text-light), var(--es-warning-text-dark));
-    --color-error: light-dark(var(--es-error-light), var(--es-error-dark));
-    --color-error-soft: light-dark(var(--es-error-soft-light), var(--es-error-soft-dark));
-    --color-error-text: light-dark(var(--es-error-text-light), var(--es-error-text-dark));
-    --color-on-primary: light-dark(var(--es-on-primary-light), var(--es-on-primary-dark));
-    --color-shadow-card: light-dark(var(--es-shadow-card-light), var(--es-shadow-card-dark));
-    --color-shadow-modal: light-dark(var(--es-shadow-modal-light), var(--es-shadow-modal-dark));
-    --color-track: light-dark(var(--es-track-light), var(--es-track-dark));
-  }
+  /* Spark bar tonal ramp (terracotta shades matching the reference) */
+  --spark-1: light-dark(#ecdbd1, #3e2a22);
+  --spark-2: light-dark(#e3c5b4, #593628);
+  --spark-3: light-dark(#d9a88e, #7c4228);
+  --spark-4: light-dark(#c66c44, #b84b1d);
+  --spark-5: light-dark(#a6370f, #ea580c);
 
   /* Fonts */
   --font-display: "Playfair Display", Georgia, Cambria, serif;
   --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
 
-  /* Native form controls and scrollbars */
+  /* Tactile Ember Studio motion curves */
+  --ease-ember: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
   accent-color: var(--color-primary);
   scrollbar-color: var(--color-neutral) var(--color-surface);
 }
@@ -185,7 +146,9 @@
   --color-accent-text: var(--color-accent-text);
   --color-neutral: var(--color-neutral);
   --color-bg: var(--color-bg);
+  --color-sidebar: var(--color-sidebar);
   --color-surface: var(--color-surface);
+  --color-card-elevated: var(--color-card-elevated);
   --color-surface-raised: var(--color-surface-raised);
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
@@ -239,48 +202,81 @@
   }
 }
 
-/* Ember Studio Elevation & Interaction Classes */
+/* Tactile Atelier Card Styles */
 .es-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  border-radius: 16px;
+  transition: transform 360ms var(--ease-ember), box-shadow 360ms var(--ease-ember), border-color 320ms ease, background-color 320ms ease;
+}
+
+.es-card-elevated {
+  background-color: var(--color-card-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px var(--color-shadow-soft);
+  transition: transform 360ms var(--ease-ember), box-shadow 360ms var(--ease-ember), border-color 320ms ease, background-color 320ms ease;
+}
+
+.es-card-blush {
+  background-color: var(--color-surface);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  transition: transform 360ms var(--ease-ember), box-shadow 360ms var(--ease-ember), border-color 320ms ease, background-color 320ms ease;
 }
 
 .es-card-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px var(--color-shadow-card);
+  transform: translateY(-2.5px);
+  box-shadow: 0 12px 28px var(--color-shadow-card);
+  border-color: var(--color-border);
+}
+
+.es-card-interactive:active {
+  transform: translateY(-0.5px) scale(0.992);
+  transition-duration: 180ms;
 }
 
 .es-card-selected {
-  border-left: 2px solid var(--color-primary);
+  border-left: 3px solid var(--color-primary);
 }
 
 .es-btn-primary {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
-  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+  transition: background-color 280ms ease, box-shadow 340ms var(--ease-ember), transform 280ms var(--ease-ember), opacity 240ms ease;
 }
 
 .es-btn-primary:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
-  box-shadow: 0 4px 12px var(--color-primary-glow);
+  box-shadow: 0 8px 20px var(--color-primary-glow);
+  transform: translateY(-1px);
+}
+
+.es-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+  box-shadow: 0 2px 8px var(--color-primary-glow);
+  transition-duration: 160ms;
 }
 
 .es-input {
-  background-color: var(--color-surface);
+  background-color: var(--color-card-elevated);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--color-text-primary);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 260ms ease, box-shadow 340ms var(--ease-ember), background-color 260ms ease;
+}
+
+.es-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-neutral);
 }
 
 .es-input:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-ring);
+  box-shadow: 0 0 0 3.5px var(--color-primary-ring);
 }
 
 .es-input-error {
@@ -289,16 +285,41 @@
 
 .es-input-error:focus {
   border-color: var(--color-error);
-  box-shadow: 0 0 0 3px var(--color-error-soft);
+  box-shadow: 0 0 0 3.5px var(--color-error-soft);
 }
 
-/* Native modal dialog best practices (prevent background scroll chaining) */
+/* Native modal dialog with smooth top-layer entry/exit (@starting-style + fallback) */
+dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 420ms;
+  transition-timing-function: var(--ease-ember);
+  transition-behavior: allow-discrete;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(35, 25, 20, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 420ms;
+  transition-timing-function: var(--ease-ember);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
 dialog:modal {
   overscroll-behavior: contain;
-  background-color: var(--color-surface);
+  background-color: var(--color-card-elevated);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 16px;
   box-shadow: 0 24px 48px var(--color-shadow-modal);
   padding: 0;
   max-width: min(560px, calc(100vw - 24px));
@@ -306,29 +327,176 @@ dialog:modal {
   max-height: calc(100dvh - 32px);
 }
 
-dialog::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background-color: rgba(28, 25, 23, 0.45);
-  backdrop-filter: blur(4px);
-}
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
 
-/* Safe mobile bottom nav spacing */
-@media (max-width: 1023px) {
-  .has-bottom-nav {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+    @starting-style {
+      transform: translateY(14px) scale(0.96);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(35, 25, 20, 0.36);
+    backdrop-filter: blur(5px);
+    @starting-style {
+      background-color: rgba(35, 25, 20, 0);
+      backdrop-filter: blur(0px);
+    }
   }
 }
 
-/* Plan card left stripe colors (warm, restrained tones matching Ember Studio) */
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
+@media (max-width: 1023px) {
+  .has-bottom-nav {
+    padding-bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Plan card left stripe colors */
 .plan-stripe-career { border-left: 4px solid #b45309; }
 .plan-stripe-learning { border-left: 4px solid #0f766e; }
 .plan-stripe-financial { border-left: 4px solid #15803d; }
 .plan-stripe-health { border-left: 4px solid #be123c; }
-.plan-stripe-personal { border-left: 4px solid #9a3412; }
-.plan-stripe-other { border-left: 4px solid #78716c; }
+.plan-stripe-personal { border-left: 4px solid #b84214; }
+.plan-stripe-other { border-left: 4px solid #8d7f76; }
 
-/* Progress bar animation */
 .es-progress-fill {
-  transition: width 300ms ease;
+  transition: width 900ms var(--ease-ember);
+}
+
+.font-display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth keyframes & micro-interaction helpers */
+@keyframes es-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes es-spark-rise {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes es-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes es-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .es-page-enter {
+    animation: es-fade-up 520ms var(--ease-ember) both;
+  }
+
+  .es-reveal {
+    animation: es-fade-up 640ms var(--ease-ember) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  .es-spark-bar {
+    transform-origin: bottom;
+    animation: es-spark-rise 780ms var(--ease-ember) both;
+    animation-delay: var(--bar-delay, 0ms);
+    transition: height 620ms var(--ease-ember), background-color 320ms ease, transform 260ms var(--ease-ember);
+  }
+
+  .es-toast-enter {
+    animation: es-toast-in 420ms var(--ease-ember) both;
+  }
+
+  .es-toast-exit {
+    animation: es-toast-out 320ms var(--ease-ember) both;
+  }
+
+  .es-press {
+    transition: transform 260ms var(--ease-ember), background-color 280ms ease, color 280ms ease, box-shadow 300ms ease;
+  }
+
+  .es-press:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 160ms;
+  }
+
+  /* Smooth CSS Grid accordion (0fr <-> 1fr) */
+  .es-accordion {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 440ms var(--ease-ember), opacity 360ms ease;
+  }
+
+  .es-accordion[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .es-accordion > div {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-accordion[data-open="false"] {
+    display: none;
+  }
+}
+
+/* Subtle tactile checkbox feedback */
+input[type="checkbox"] {
+  transition: transform 260ms var(--ease-spring);
+  cursor: pointer;
+}
+
+input[type="checkbox"]:active {
+  transform: scale(0.88);
+}
+
+/* Smooth theme transition on background surfaces */
+body,
+aside,
+header {
+  transition: background-color 400ms ease, border-color 400ms ease, color 320ms ease;
 }

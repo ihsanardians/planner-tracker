@@ -165,6 +165,19 @@ interface AppDataContextValue {
 
 const AppDataContext = createContext<AppDataContextValue | null>(null)
 
+function formatSupabaseError(err: unknown): string {
+  if (err instanceof Error && err.message) return err.message
+  if (typeof err === 'object' && err !== null) {
+    const e = err as { message?: string; code?: string; hint?: string }
+    if (e.message) {
+      const code = e.code ? ` (${e.code})` : ''
+      const hint = e.hint ? ` — ${e.hint}` : ''
+      return `${e.message}${code}${hint}`
+    }
+  }
+  return 'Gagal memuat data dari Supabase. Coba lagi.'
+}
+
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth()
   const [loading, setLoading] = useState(true)
@@ -221,9 +234,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         setUserAchievements(gamification.userAchievements)
         setReminderLogs(gamification.reminderLogs)
       } catch (err) {
-        const message =
-          err instanceof Error ? err.message : 'Gagal memuat data dari Supabase. Coba lagi.'
-        setError(message)
+        setError(formatSupabaseError(err))
       } finally {
         setLoading(false)
       }
@@ -257,9 +268,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         setError(null)
       } catch (err) {
         if (!active) return
-        setError(
-          err instanceof Error ? err.message : 'Gagal memuat data dari Supabase. Coba lagi.'
-        )
+        setError(formatSupabaseError(err))
       } finally {
         if (active) setLoading(false)
       }

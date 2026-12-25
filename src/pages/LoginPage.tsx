@@ -58,13 +58,13 @@ export function LoginPage() {
                   <p className="font-semibold">Konfigurasi Supabase belum lengkap</p>
                   <p className="mt-1 text-xs leading-relaxed">
                     Salin file <code>.env.example</code> menjadi <code>.env.local</code>, lalu isi{' '}
-                    <code>VITE_SUPABASE_URL</code> dan <code>VITE_SUPABASE_ANON_KEY</code> dari
-                    project Supabase Anda.
+                    <code>VITE_SUPABASE_URL</code> dan <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>{' '}
+                    (atau <code>VITE_SUPABASE_ANON_KEY</code>) dari project Supabase Anda.
                   </p>
                 </div>
               </div>
               <pre className="overflow-x-auto rounded-[8px] border border-border bg-bg p-3 font-mono text-xs text-text-primary">
-                {`VITE_SUPABASE_URL=https://xxx.supabase.co\nVITE_SUPABASE_ANON_KEY=your_anon_key`}
+                {`VITE_SUPABASE_URL=https://xxx.supabase.co\nVITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...`}
               </pre>
               <p className="text-xs text-text-secondary">
                 Jangan pernah memasukkan <code>service_role</code> key ke frontend. Lihat{' '}

@@ -20,11 +20,11 @@ const sizeClasses: Record<ButtonSize, string> = {
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'es-btn-primary',
   secondary:
-    'border border-border bg-transparent text-text-primary hover:bg-surface-raised font-semibold rounded-[8px] transition-colors duration-150',
+    'es-press border border-border bg-card-elevated/60 text-text-primary hover:bg-surface-raised hover:border-neutral/50 font-semibold rounded-[10px]',
   ghost:
-    'bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-raised font-semibold rounded-[8px] transition-colors duration-150',
+    'es-press bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-raised font-semibold rounded-[10px]',
   destructive:
-    'bg-error text-on-primary hover:opacity-90 font-semibold rounded-[8px] transition-opacity duration-150',
+    'es-press bg-error text-on-primary hover:opacity-90 font-semibold rounded-[10px] shadow-sm',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

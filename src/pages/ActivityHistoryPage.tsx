@@ -1,5 +1,6 @@
 import { Clock, Edit3, Flame, History, Plus, Search, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAppData, useAuth } from '@/app/providers'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -25,13 +26,14 @@ export function ActivityHistoryPage() {
     openQuickActivity,
   } = useAppData()
   const { showToast } = useToast()
+  const [searchParams] = useSearchParams()
 
   const [preset, setPreset] = useState<DatePreset>('all')
   const [customStart, setCustomStart] = useState(addDays(todayStr, -30))
   const [customEnd, setCustomEnd] = useState(todayStr)
   const [planFilter, setPlanFilter] = useState<string>('all')
   const [milestoneFilter, setMilestoneFilter] = useState<string>('all')
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '')
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc')
   const [page, setPage] = useState(1)
   const [deleting, setDeleting] = useState<Activity | null>(null)

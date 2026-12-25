@@ -37,7 +37,7 @@ Isi `.env.local` dengan URL dan **anon/publishable key** dari project Supabase A
 
 ```env
 VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_or_publishable_key
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_or_anon_key
 ```
 
 > **Keamanan:** Jangan pernah menaruh `SUPABASE_SERVICE_ROLE_KEY` di `.env.local`, variabel `VITE_*`, atau repository publik.
@@ -65,10 +65,11 @@ npm run build     # Production build ke dist/
 2. Jalankan file migration SQL secara berurutan melalui **SQL Editor** (atau Supabase CLI `supabase db push`):
    - `supabase/migrations/20261224000001_initial_schema.sql`
    - `supabase/migrations/20261224000002_rls_and_functions.sql`
+   - `supabase/migrations/20261225000001_grant_privileges.sql`
 3. Buka **Authentication → Providers → Email**:
    - Matikan **Allow new users to sign up** (public sign-up dinonaktifkan pada MVP).
 4. Buat akun pemilik secara manual di **Authentication → Users → Add user**.
-5. Salin `Project URL` dan `anon public key` dari **Project Settings → API** ke `.env.local`.
+5. Salin `Project URL` dan `publishable key` (atau `anon public key`) dari **Project Settings → API** ke `.env.local`.
 
 ### Jaminan Keamanan Database
 - Row Level Security (RLS) aktif pada **seluruh** tabel data pengguna.
@@ -113,7 +114,7 @@ Mekanisme ini khusus penggunaan pribadi pada MVP:
    - **Build output directory:** `dist`
 4. Tambahkan **Environment Variables**:
    - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
 5. Deploy! Untuk routing SPA (`react-router-dom`), Cloudflare Pages secara otomatis mengarahkan route tak dikenal ke `index.html` jika tidak ada `404.html`. Tambahkan redirect URL deployment ke daftar **Authentication → URL Configuration** di Supabase.
 
 ---
